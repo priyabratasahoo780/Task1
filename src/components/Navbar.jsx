@@ -1,52 +1,89 @@
-import { NavLink } from "react-router-dom";
+import { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
+
+const navItems = [
+  { to: "/", label: "Home", icon: "⊞", end: true },
+  { to: "/students", label: "Students", icon: "👥", end: false },
+  { to: "/add", label: "Add Student", icon: "＋", end: false },
+  { to: "/counter", label: "Counter", icon: "◎", end: false },
+];
 
 function Navbar() {
-  return (
-    <nav className="navbar">
-      {/* Logo */}
-      <div style={{
-        position: "absolute",
-        left: "24px",
-        display: "flex",
-        alignItems: "center",
-        gap: "10px",
-        fontFamily: "'Outfit', sans-serif",
-        fontWeight: 700,
-        fontSize: "17px",
-        color: "#f1f5f9",
-        letterSpacing: "-0.01em"
-      }}>
-        <div style={{
-          width: "30px",
-          height: "30px",
-          borderRadius: "8px",
-          background: "linear-gradient(135deg, #63b3ed, #38bdf8)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "15px"
-        }}>
-          🎓
-        </div>
-        EduPortal
-      </div>
+  const [menuOpen, setMenuOpen] = useState(false);
 
-      {/* Nav Links */}
-      <div style={{ display: "flex", gap: "4px" }}>
-        <NavLink to="/" end className={({ isActive }) => "navlink" + (isActive ? " active" : "")}>
-          Home
-        </NavLink>
-        <NavLink to="/students" className={({ isActive }) => "navlink" + (isActive ? " active" : "")}>
-          Students
-        </NavLink>
-        <NavLink to="/add" className={({ isActive }) => "navlink" + (isActive ? " active" : "")}>
-          Add Student
-        </NavLink>
-        <NavLink to="/counter" className={({ isActive }) => "navlink" + (isActive ? " active" : "")}>
-          Counter
-        </NavLink>
+  return (
+    <>
+      <nav className="navbar">
+        {/* Brand */}
+        <Link
+          to="/"
+          className="navbar-brand"
+          onClick={() => setMenuOpen(false)}
+        >
+          <div className="navbar-logo-icon">🎓</div>
+          EduPortal
+        </Link>
+
+        {/* Desktop Links */}
+        <div className="navbar-links">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                "navlink" + (isActive ? " active" : "")
+              }
+            >
+              <span style={{ fontSize: "13px" }}>{item.icon}</span>
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
+
+        {/* Hamburger */}
+        <div
+          className="navbar-hamburger"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Toggle menu"
+          role="button"
+        >
+          <span
+            style={{
+              transform: menuOpen
+                ? "rotate(45deg) translate(5px, 5px)"
+                : "none",
+            }}
+          />
+          <span style={{ opacity: menuOpen ? 0 : 1 }} />
+          <span
+            style={{
+              transform: menuOpen
+                ? "rotate(-45deg) translate(5px, -5px)"
+                : "none",
+            }}
+          />
+        </div>
+      </nav>
+
+      {/* Mobile Menu */}
+      <div className={`mobile-menu${menuOpen ? " open" : ""}`}>
+        {navItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            className={({ isActive }) =>
+              "mobile-navlink" + (isActive ? " active" : "")
+            }
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>{item.icon}</span>
+            {item.label}
+          </NavLink>
+        ))}
       </div>
-    </nav>
+    </>
   );
 }
 
